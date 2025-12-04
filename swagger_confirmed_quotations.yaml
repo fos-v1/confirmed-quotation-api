@@ -1,0 +1,227 @@
+openapi: 3.0.3
+info:
+  title: Confirmed Quotation API
+  version: 1.0.0
+
+paths:
+  /Shipment/GetConfirmedQuotationSince:
+    get:
+      summary: Get confirmed quotations since a given timestamp
+      description: Get all confirmed quotations updated since the given date/time.
+      parameters:
+        - name: username
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: password
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: since
+          in: query
+          required: true
+          schema:
+            type: string
+            format: date-time
+            example: "2025-12-03T00:00:00"
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ConfirmedQuotationResponse"
+              example:
+                ConfirmedQuotations:
+                  - Id: 22814
+                    ForwardingAgent:
+                      CompanyCode: null
+                      CompanyName: "Royal Logistics"
+                      BranchCode: "12345"
+                      BranchName: "Royal Logistics"
+                      DepartmentCode: ""
+                      DepartmentName: ""
+                      CountryCode: "GB"
+                      Country: "United Kingdom"
+                      DataProvider: "Sahil_testing_do_not_remove"
+                      EnterpriseID: ""
+                      ServerId: ""
+                    BookingNo: "920"
+                    TransportMode: "AIR"
+                    Carrier:
+                      AlphaCode: "BA"
+                      NumericCode: "125"
+                      SCACCode: null
+                      Name: "British Airways"
+                    MovementType: "Airport to Airport"
+                    ShipmentType: null
+                    Direction: "Export"
+                    AWBNO: ""
+                    BookingReferenceNo: null
+                    INCOTerm: "EXW"
+                    PlaceOfReceipt: "illinois"
+                    PortOfLoading:
+                      Code: "ORD"
+                      Name: "O'Hare International, Chicago, Illinois"
+                      Country: "US"
+                    PortOfDischarge:
+                      Code: "BOM"
+                      Name: "Chhatrapati Shivaji, Mumbai"
+                      Country: "IN"
+                    PlaceOfDelivery: "chembur"
+                    PickupAddress: ""
+                    DeliveryAddress: ""
+                    Parties:
+                      - PartyCode: "ASTAXX"
+                        TMSPartyCode: "Sd5666"
+                        PartyType: "CUSTOMER"
+                        Name: "A star"
+                        Address: "Dadar, Mumbai"
+                        City: "Mumbai"
+                        Country: "IN"
+                        ZipCode: "401105"
+                        Phone: ""
+                        Email: "Astar@gmail.com"
+                        Website: ""
+                      - PartyCode: "ASTAXX"
+                        TMSPartyCode: "Sd5666"
+                        PartyType: "SHIPPER"
+                        Name: "A star"
+                        Address: "Dadar, Mumbai"
+                        City: "Mumbai"
+                        Country: "IN"
+                        ZipCode: "401105"
+                        Phone: ""
+                        Email: "Astar@gmail.com"
+                        Website: ""
+                      - PartyCode: "ABCXXX11"
+                        TMSPartyCode: null
+                        PartyType: "CONSIGNEE"
+                        Name: "ABC"
+                        Address: "123"
+                        City: "chennai"
+                        Country: "IN"
+                        ZipCode: "34324353"
+                        Phone: "33453535345"
+                        Email: "rukmini@freightoscope.com"
+                        Website: ""
+                    Containers: []
+                    Goods:
+                      - Commodity: "Iphone 17 air"
+                        CommodityType: "Dangerous Goods"
+                        NoOfPackages: 10
+                        PackageType: ""
+                        GrossWeight:
+                          Weight: 500
+                          Unit: "KGS"
+                        Volume:
+                          Volume: 84.75599999999999
+                          Unit: "CFT"
+                        ContainerNumber: ""
+                        CargoValue: 14997.0
+                        Currency: "GBP"
+                        Dimensions: []
+                    Routings:
+                      - FlightNumber: "BA8163"
+                        AirlineCode: "BA"
+                        AirlineName: "British Airways"
+                        DepartureAirport:
+                          Code: "ORD"
+                          Name: "O'Hare International, Chicago, Illinois"
+                          Country: "US"
+                        ArrivalAirport:
+                          Code: "BOM"
+                          Name: "Chhatrapati Shivaji, Mumbai"
+                          Country: "IN"
+                        ETD: "2025-12-10T18:30:00"
+                        ETA: "2025-12-11T18:30:00"
+                    Voyages: []
+                    Remark: ""
+                    ConfirmedQuotation:
+                      Carrier: null
+                      TransitTime: "00d: 12h: 00m"
+                      CommodityType: "Dangerous Goods"
+                      ServiceType: "Express"
+                      TotalSellAmountInBranchCurrency: 1000
+                      TotalBuyAmountInBranchCurrency: 0
+                      TotalProfitInBranchCurrency: 1000
+                      BranchCurrency: "GBP"
+                      Charges:
+                        - Charge: "Z1- Distribution Charge"
+                          ChargeCode: "DC - Z1"
+                          TMSChargeCode: "DC-Z02"
+                          ChargeBasis: "Chargeable Weight"
+                          Qty: 500
+                          SellRate: 1
+                          SellCurrency: "USD"
+                          SellExchRate: 1
+                          SellAmount: 500
+                          SellAmountInBranchCurrency: 500
+                          BuyRate: 0
+                          BuyCurrency: "USD"
+                          BuyExchRate: 1
+                          BuyAmount: 0
+                          BuyAmountInBranchCurrency: 0
+                          ProfitInBranchCurrency: 500
+                        - Charge: "Z1 - Base charge"
+                          ChargeCode: "DC-Z1"
+                          TMSChargeCode: "DC_Z01"
+                          ChargeBasis: "Chargeable Weight"
+                          Qty: 500
+                          SellRate: 1
+                          SellCurrency: "USD"
+                          SellExchRate: 1
+                          SellAmount: 500
+                          SellAmountInBranchCurrency: 500
+                          BuyRate: 0
+                          BuyCurrency: "USD"
+                          BuyExchRate: 1
+                          BuyAmount: 0
+                          BuyAmountInBranchCurrency: 0
+                          ProfitInBranchCurrency: 500
+                      QuotationRemarks: "<p>This is a quote remark&nbsp;</p>"
+                      Clause: "<p style=\"margin-left:0in;text-align:justify;\">Tarifas sujetas a variación ... (full HTML preserved)</p>"
+
+components:
+  schemas:
+    ConfirmedQuotationResponse:
+      type: object
+      properties:
+        ConfirmedQuotations:
+          type: array
+          items:
+            $ref: "#/components/schemas/ConfirmedQuotation"
+    ConfirmedQuotation:
+      type: object
+      description: Single quotation object
+      properties:
+        Id:
+          type: integer
+        BookingNo:
+          type: string
+        TransportMode:
+          type: string
+        Direction:
+          type: string
+        INCOTerm:
+          type: string
+        ForwardingAgent:
+          type: object
+        Carrier:
+          type: object
+        Parties:
+          type: array
+          items:
+            type: object
+        Goods:
+          type: array
+          items:
+            type: object
+        Routings:
+          type: array
+          items:
+            type: object
+        ConfirmedQuotation:
+          type: object
